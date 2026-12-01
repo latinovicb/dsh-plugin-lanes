@@ -41,7 +41,8 @@
     "cordis.patch.yml",
     "gen-lanes-preset.py",
     "locale/*.json",
-    "icon.svg"
+    "icon.svg",
+    "setup"
   ],
   "dsh": {
     "bundle": {

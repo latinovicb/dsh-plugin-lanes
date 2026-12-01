@@ -77,6 +77,13 @@ user-global instruction files. A global policy file that already carries lanes
 rules (for example `~/.dsh/AGENTS.md`) must be trimmed; otherwise the model
 receives the lanes policy twice.
 
+## Profile setup
+
+The profile-level companion files — provider/model, theme, privacy, subagent
+allowlist, the global policy reference and the verifier — are under
+[setup/](setup/README.md). They are not part of the bundle patch; keep the lanes
+rows out of the profile patch when this bundle is installed.
+
 ## Prerequisites
 
 - DSH `0.2.2-rc.5`. The preset is generated from that release's `standard`
