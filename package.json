@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-lanes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Configures Subagent Director roles, the delegation depth cap, and installs the self-contained lanes agent preset for role-only delegation.",
   "author": "Borivoje Latinovic",
