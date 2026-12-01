@@ -1,0 +1,51 @@
+# Profile-level DSH web patch: provider/model, theme, privacy and the
+# subagent model allowlist.
+#
+# The lanes rows are owned by the dsh-plugin-lanes bundle. Do not re-add
+# subagent-director, agent-preset-registry or preset-lanes here: selecting
+# both this patch and the bundle would duplicate the director rows.
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+    reasoningEffort: max
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      opencode-go:
+        apiKeyEnv: OPENCODE_GO_API_KEY
+
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: system
+# Privacy: keep session content local. `enabled` is the Settings → General
+# "Upload Session Log when using the official model API" switch; `mode:
+# DISABLED` constructs no OTel transport at all, so feedback is not uploaded
+# either. Both are opt-outs of channels that are otherwise armed by default.
+
+- id: session-log-deepseek
+  config:
+    enabled: false
+
+- id: session-telemetry-otel
+  config:
+    mode: DISABLED
+
+- id: subagent-model-selection-settings
+  name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+  config:
+    enabled: true
+    allowedModels:
+      - provider: opencode-go
+        model: deepseek-v4.1-flash
+      - provider: opencode-go
+        model: glm-5.3
